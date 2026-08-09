@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الْكَنْزُ الْعَظِيمُ - STD 9 UNIT 1 LESSON 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#6A1B9A;--secondary:#8E24AA;--accent:#FF8F00;--blue:#0277BD;--shadow:0 8px 20px rgba(0,0,0,.12);--radius:20px}
+*{box-sizing:border-box;user-select:none;margin:0;padding:0}
+body{background:linear-gradient(180deg,#F3E5F5 0%,#E1BEE7 40%,#FFF 100%);min-height:100vh;overflow-x:hidden;color:#263238;direction:rtl;font-family:'Manjari',sans-serif}
+.ar{font-family:'Traditional Arabic','Scheherazade New','Amiri',serif;font-weight:700}
+.ml{font-family:'Manjari',sans-serif;font-weight:700}
+#app{max-width:1050px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:15px}
+header{background:rgba(255,255,255,.97);padding:12px 20px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.logo-area{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-area h1{font-size:1.35rem;color:var(--primary);font-weight:800}
+.logo-area span{font-size:.78rem;background:#6A1B9A;color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold}
+.stats-bar{display:flex;gap:14px;background:#FFF9C4;padding:8px 16px;border-radius:30px;border:2px solid #FBC02D;font-weight:bold;font-size:1.05rem}
+.controls{display:flex;gap:8px}
+.icon-btn{background:#FFF;border:2px solid #E0E0E0;width:40px;height:40px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:1.1rem;cursor:pointer}
+.progress-container{width:100%;background:rgba(255,255,255,.6);height:10px;border-radius:10px;overflow:hidden;margin-bottom:15px}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#6A1B9A,#AB47BC);transition:width .4s}
+.screen{display:none;flex-direction:column;align-items:center;width:100%;flex:1;animation:fadeIn .3s}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.home-card{background:rgba(255,255,255,.95);border-radius:25px;padding:28px 20px;text-align:center;box-shadow:var(--shadow);width:100%;max-width:780px;margin:auto;border:4px solid #fff}
+.main-title{color:#6A1B9A;font-size:1.7rem;margin-bottom:6px}
+.sub-title{color:#8E24AA;font-size:1.1rem;margin-bottom:8px}
+.author-tag{background:#F3E5F5;color:#4A148C;display:inline-block;padding:6px 16px;border-radius:20px;font-size:.9rem;margin-bottom:20px;font-weight:bold}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;width:100%}
+.btn-menu{padding:15px 16px;border:none;border-radius:18px;font-size:1rem;font-weight:bold;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:all .2s}
+.btn-menu:active{transform:translateY(3px)}
+.b1{background:linear-gradient(135deg,#6A1B9A,#4A148C)}.b2{background:linear-gradient(135deg,#8E24AA,#6A1B9A)}
+.b3{background:linear-gradient(135deg,#0277BD,#01579B)}.b4{background:linear-gradient(135deg,#AD1457,#880E4F)}
+.b5{background:linear-gradient(135deg,#00695C,#004D40)}.b6{background:linear-gradient(135deg,#E65100,#BF360C)}
+.b7{background:linear-gradient(135deg,#5D4037,#3E2723)}.b8{background:linear-gradient(135deg,#455A64,#263238)}
+.b9{background:linear-gradient(135deg,#C2185B,#880E4F)}
+.section-header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;background:#fff;padding:11px 18px;border-radius:15px;box-shadow:var(--shadow);flex-wrap:wrap;gap:8px}
+.section-title{font-size:1.25rem;color:var(--primary)}
+.back-btn{background:linear-gradient(135deg,#546E7A,#37474F);color:#fff;border:none;padding:8px 18px;border-radius:18px;font-weight:bold;cursor:pointer}
+.content-box{background:rgba(255,255,255,.97);border-radius:20px;padding:22px;box-shadow:var(--shadow);width:100%;max-width:900px;margin:0 auto 18px;border:3px solid #fff}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;width:100%}
+.word-card{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:var(--shadow);border:3px solid #fff;cursor:pointer}
+.word-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card-svg-container{font-size:2.6rem;margin-bottom:6px}
+.word-arabic{font-size:1.3rem;color:#4A148C;margin-bottom:3px}
+.word-meaning{font-size:.78rem;color:#444;margin-bottom:6px}
+.replay-btn{background:#F3E5F5;color:#6A1B9A;border:none;padding:4px 11px;border-radius:14px;font-size:.78rem;font-weight:bold;cursor:pointer}
+.story-title{text-align:center;font-size:1.4rem;background:linear-gradient(90deg,#6A1B9A,#AB47BC);display:inline-block;padding:7px 24px;border-radius:28px;color:#fff}
+.story-title-wrap{text-align:center;width:100%;margin-bottom:14px}
+.story-para{background:#F5F5F5;border-right:5px solid var(--secondary);padding:11px 14px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.story-para p{font-size:1.2rem;line-height:2;flex:1;min-width:200px}
+.mini-play{background:#0277BD;color:#fff;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:.95rem}
+.read-all-btn{background:linear-gradient(135deg,#6A1B9A,#4A148C);color:#fff;border:none;padding:10px 24px;border-radius:22px;font-size:1rem;font-weight:bold;cursor:pointer;margin-bottom:14px}
+.activity-block{background:#FFF8E1;border:2px solid #FFE082;border-radius:16px;padding:16px;margin-bottom:16px;width:100%}
+.activity-heading{color:#E65100;font-size:1.15rem;margin-bottom:10px;font-weight:bold}
+.activity-line{font-size:1.15rem;line-height:2.2;margin-bottom:7px}
+.fillbox{border:2px solid #90A4AE;border-radius:10px;padding:5px 11px;font-size:1.1rem;font-family:'Traditional Arabic','Scheherazade New',serif;font-weight:700;min-width:120px;text-align:center;background:#fff}
+textarea.fillbox{width:100%;min-height:75px;resize:vertical;direction:rtl;text-align:right}
+.check-btn{background:var(--secondary);color:#fff;border:none;padding:7px 18px;border-radius:18px;font-weight:bold;cursor:pointer;margin-top:6px}
+.model-answer-box{background:#F3E5F5;border:2px solid #CE93D8;border-radius:12px;padding:12px 14px;margin-top:8px;font-size:1.1rem;line-height:1.9}
+.model-answer-label{font-family:'Manjari',sans-serif;font-weight:700;color:#6A1B9A;font-size:.85rem;margin-bottom:5px}
+.game-box{background:rgba(255,255,255,.95);border-radius:22px;padding:20px;box-shadow:var(--shadow);width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;border:4px solid #fff}
+.game-instruction{font-size:1.05rem;color:#37474F;margin-bottom:16px;text-align:center;background:#F3E5F5;padding:7px 16px;border-radius:18px;font-weight:bold}
+.g1-image-box{width:140px;height:140px;background:#F5F5F5;border-radius:18px;display:flex;justify-content:center;align-items:center;margin-bottom:16px;border:3px solid #E0E0E0;font-size:3.8rem}
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;width:100%;max-width:460px}
+.option-btn{background:#fff;border:3px solid #CE93D8;padding:11px;border-radius:16px;font-size:1.25rem;font-weight:bold;color:#4A148C;cursor:pointer;box-shadow:0 4px 0 #AB47BC}
+.option-btn.correct{background:#C8E6C9!important;border-color:#4CAF50!important}
+.option-btn.wrong{background:#FFCDD2!important;border-color:#F44336!important}
+.match-container{display:flex;justify-content:space-between;width:100%;gap:14px;margin-bottom:14px}
+.match-column{display:flex;flex-direction:column;gap:10px;flex:1}
+.match-item{background:#fff;border:3px solid #CFD8DC;border-radius:14px;padding:9px;display:flex;align-items:center;justify-content:center;min-height:65px;cursor:pointer}
+.match-item.selected{border-color:var(--accent);background:#FFF8E1}
+.match-item.matched{border-color:var(--secondary);background:#F3E5F5;opacity:.6;pointer-events:none}
+.match-item .svg-thumb{font-size:2.1rem}
+.match-item .text-thumb{font-size:1.2rem;font-weight:bold}
+.missing-word-display{font-size:2rem;font-weight:bold;color:#6A1B9A;background:#F3E5F5;padding:11px 26px;border-radius:18px;margin-bottom:16px;border:2px dashed #AB47BC}
+.letters-options{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.letter-btn{background:#fff;border:3px solid #BA68C8;width:54px;height:54px;border-radius:50%;font-size:1.5rem;font-weight:bold;color:#6A1B9A;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 4px 0 #9C27B0}
+.drop-slots{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
+.letter-slot{width:46px;height:46px;border:3px dashed #B0BEC5;background:#ECEFF1;border-radius:10px;display:flex;justify-content:center;align-items:center;font-size:1.4rem;font-weight:bold}
+.scrambled-letters{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tile-btn{width:44px;height:44px;background:#FFE082;border:2px solid #FFB300;border-radius:11px;font-size:1.3rem;font-weight:bold;color:#E65100;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 3px 0 #FFA000}
+.quiz-q{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:12px;box-shadow:0 3px 8px rgba(0,0,0,.07);border-right:5px solid var(--secondary)}
+.quiz-q .qtext{font-size:1.15rem;margin-bottom:9px;font-weight:bold}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.quiz-opt{background:#F5F5F5;border:2px solid #E0E0E0;border-radius:11px;padding:8px;cursor:pointer;text-align:center;font-size:1.05rem}
+.quiz-opt.picked{border-color:var(--secondary);background:#F3E5F5}
+.quiz-opt.correct-ans{border-color:#4CAF50;background:#C8E6C9}
+.quiz-opt.wrong-ans{border-color:#F44336;background:#FFCDD2}
+.submit-quiz-btn{background:linear-gradient(135deg,#6A1B9A,#4A148C);color:#fff;border:none;padding:12px 32px;border-radius:22px;font-size:1.1rem;font-weight:bold;cursor:pointer;margin-top:8px}
+.quiz-score-box{background:#FFF9C4;border:2px solid #FBC02D;border-radius:16px;padding:14px;text-align:center;font-size:1.2rem;font-weight:bold;margin-bottom:14px}
+table.vocab-table{width:100%;border-collapse:collapse}
+.vocab-table th{background:var(--primary);color:#fff;padding:9px;font-size:.95rem}
+.vocab-table td{padding:8px;border-bottom:1px solid #eee;font-size:1.1rem;text-align:center}
+.vocab-table tr:nth-child(even){background:#FAFAFA}
+.grammar-note{background:#F3E5F5;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:1.05rem;line-height:1.7}
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.active{display:flex}
+.reward-card{background:#fff;border-radius:28px;padding:26px;text-align:center;max-width:440px;width:100%;box-shadow:0 18px 36px rgba(0,0,0,.3);border:5px solid #FFD54F}
+.reward-icon{font-size:3.2rem;margin-bottom:8px}
+.reward-title{color:#8E24AA;font-size:1.8rem;margin-bottom:5px}
+.reward-subtitle{color:#E65100;font-size:1.1rem;margin-bottom:14px}
+.primary-action-btn{background:linear-gradient(135deg,#6A1B9A,#4A148C);color:#fff;border:none;padding:10px 24px;border-radius:22px;font-size:1rem;font-weight:bold;cursor:pointer}
+.instructions-list{text-align:right;line-height:1.85;font-size:.95rem;background:#F5F5F5;padding:16px;border-radius:14px;width:100%}
+.qp-select-card{background:#fff;border-radius:20px;padding:20px 16px;box-shadow:var(--shadow);border:3px solid #fff;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .25s;text-align:right}
+.qp-select-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.qp-num-badge{flex-shrink:0;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#C2185B,#880E4F);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800}
+.qp-select-title{font-size:1.1rem;color:var(--primary);font-weight:800;margin-bottom:2px}
+.qp-select-sub{font-size:.82rem;color:#607D8B}
+.qp-toolbar{display:flex;justify-content:center;gap:11px;margin-bottom:14px;flex-wrap:wrap}
+.qp-download-btn{background:linear-gradient(135deg,#6A1B9A,#4A148C);color:#fff;border:none;padding:10px 22px;border-radius:20px;font-weight:bold;font-size:.95rem;cursor:pointer}
+.qp-reset-btn{background:linear-gradient(135deg,#78909C,#455A64);color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:.95rem;cursor:pointer}
+.qp-paper{position:relative;background:#fff;border-radius:14px;padding:24px 20px;overflow:hidden}
+.qp-watermark-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;opacity:.09}
+.qp-watermark-layer span{display:inline-block;transform:rotate(-32deg);font-size:1.15rem;font-weight:800;color:#6A1B9A;white-space:nowrap;margin:22px 14px}
+.qp-paper-content{position:relative;z-index:1}
+.qp-header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:3px dashed #CE93D8}
+.qp-header .qp-main-title{font-size:1.45rem;color:var(--primary);margin-bottom:5px}
+.qp-namebar{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.qp-namebar label{font-size:.88rem;font-weight:700;color:#37474F;display:flex;align-items:center;gap:4px}
+.qp-namebar input{border:2px solid #B0BEC5;border-radius:9px;padding:4px 9px;font-size:.9rem}
+.qp-section{margin-bottom:18px}
+.qp-section-title{font-size:1.1rem;color:#AD1457;font-weight:800;margin-bottom:9px;background:#FCE4EC;display:inline-block;padding:4px 12px;border-radius:12px}
+.qp-q-block{margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #E0E0E0}
+.qp-q-text{font-size:1.2rem;line-height:1.85;margin-bottom:7px}
+.qp-mcq-opts{display:flex;flex-direction:column;gap:6px;margin-inline-start:16px}
+.qp-mcq-opt{display:flex;align-items:center;gap:7px;font-size:1.1rem;cursor:pointer;background:#FAFAFA;border:2px solid #ECEFF1;border-radius:11px;padding:6px 11px}
+.qp-answer-area{width:100%;min-height:80px;border:2px solid #B0BEC5;border-radius:11px;padding:9px 12px;font-size:1.1rem;direction:rtl;text-align:right;font-family:'Traditional Arabic','Scheherazade New',serif;resize:vertical}
+@media(max-width:600px){.main-title{font-size:1.35rem}.options-grid{grid-template-columns:1fr}.match-container{flex-direction:column}.quiz-opts{grid-template-columns:1fr}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="logo-area" onclick="showScreen('homeScreen')">
+<div style="font-size:1.7rem">💎</div>
+<div>
+<h1 class="ar">اللغة العربية</h1>
+<span>STD 9 · UNIT 1 · LESSON 4</span>
+<div class="sub ml" style="font-size:.78rem;color:#4A148C">ഒൻപതാം ക്ലാസ് • യൂണിറ്റ് 1 • പാഠം 4</div>
+</div>
+</div>
+<div class="stats-bar">
+<div>⭐ <span id="valScore">0</span></div>
+<div>❤️ <span id="valLives">3</span></div>
+<div>🏆 <span id="valStars">0</span></div>
+</div>
+<div class="controls">
+<button class="icon-btn" id="btnAudioToggle" onclick="toggleAudio()">🔊</button>
+<button class="icon-btn" onclick="toggleFullscreen()">⛶</button>
+<button class="icon-btn" onclick="showScreen('homeScreen')">🏠</button>
+</div>
+</header>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<div id="homeScreen" class="screen active">
+<div class="home-card">
+<h1 class="main-title ar">الْكَنْزُ الْعَظِيمُ</h1>
+<h2 class="sub-title ml">Std 9 - Unit 1 - Lesson 4 (قصة)</h2>
+<div class="author-tag ml">التَّعَاوُنُ وَالتَّضَامُنُ · Prepared by KATF STATE IT WING</div>
+<div class="menu-grid">
+<button class="btn-menu b1" onclick="showScreen('readingScreen')">📖 Read the Story</button>
+<button class="btn-menu b2" onclick="showScreen('learnScreen')">🗂️ Learn Vocabulary</button>
+<button class="btn-menu b6" onclick="showScreen('activitiesScreen')">📝 Textbook Activities</button>
+<button class="btn-menu b3" onclick="showScreen('gamesMenuScreen')">🎮 Mini Games</button>
+<button class="btn-menu b4" onclick="showScreen('quizScreen')">❓ Quiz (15)</button>
+<button class="btn-menu b7" onclick="showScreen('vocabScreen')">📚 Glossary</button>
+<button class="btn-menu b5" onclick="showScreen('grammarScreen')">🔤 Grammar</button>
+<button class="btn-menu b9" onclick="showScreen('qpMenuScreen')">📄 Model Papers</button>
+<button class="btn-menu b8" onclick="showScreen('instructionsScreen')">ℹ️ Instructions</button>
+</div>
+</div>
+</div>
+
+<div id="readingScreen" class="screen">
+<div class="section-header"><div class="section-title ar">📖 نَقْرَأُ الْقِصَّةَ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box">
+<div class="story-title-wrap"><span class="story-title ar">الْكَنْزُ الْعَظِيمُ</span></div>
+<button class="read-all-btn" onclick="readAllStory()">🔊 Read All / Stop</button>
+<div id="storyContainer"></div>
+</div>
+</div>
+
+<div id="learnScreen" class="screen">
+<div class="section-header"><div class="section-title ar">🗂️ نَتَعَلَّمُ الْمُفْرَدَاتِ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><div class="cards-grid" id="learnCardsGrid"></div></div>
+</div>
+
+<div id="activitiesScreen" class="screen">
+<div class="section-header"><div class="section-title ar">📝 الأَنْشِطَةُ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box" id="activitiesContainer"></div>
+</div>
+
+<div id="gamesMenuScreen" class="screen">
+<div class="section-header"><div class="section-title ar">🎮 اِخْتَرْ لُعْبَةً</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="menu-grid" style="max-width:580px;margin:10px auto">
+<button class="btn-menu b1" onclick="launchGame(1)">1. Guess the Word</button>
+<button class="btn-menu b2" onclick="launchGame(2)">2. Match</button>
+<button class="btn-menu b3" onclick="launchGame(3)">3. Missing Letter</button>
+<button class="btn-menu b4" onclick="launchGame(4)">4. Unscramble</button>
+</div>
+</div>
+
+<div id="game1Screen" class="screen"><div class="game-box"><div class="game-instruction ar">🎮 خَمِّنِ الْكَلِمَةَ!</div><div class="g1-image-box" id="g1ImgBox"></div><div class="options-grid" id="g1OptionsGrid"></div></div></div>
+<div id="game2Screen" class="screen"><div class="game-box"><div class="game-instruction ar">🔗 طَابِقْ!</div><div class="match-container"><div class="match-column" id="g2PicsCol"></div><div class="match-column" id="g2WordsCol"></div></div></div></div>
+<div id="game3Screen" class="screen"><div class="game-box"><div class="game-instruction ar">🔍 جِدِ الْحَرْفَ النَّاقِصَ!</div><div class="g1-image-box" id="g3ImgBox"></div><div class="missing-word-display ar" id="g3WordDisplay"></div><div class="letters-options" id="g3LettersGrid"></div></div></div>
+<div id="game4Screen" class="screen"><div class="game-box"><div class="game-instruction ar">🧩 رَتِّبِ الْحُرُوفَ!</div><div class="target-pic" id="g4ImgBox" style="font-size:3.2rem;margin-bottom:10px"></div><div class="drop-slots" id="g4Slots"></div><div class="scrambled-letters" id="g4Tiles"></div></div></div>
+
+<div id="quizScreen" class="screen">
+<div class="section-header"><div class="section-title ar">❓ اِخْتِبَارٌ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><div id="quizScoreBox" style="display:none" class="quiz-score-box"></div><div id="quizContainer"></div><div style="text-align:center"><button class="submit-quiz-btn" onclick="submitQuiz()">✅ Submit</button></div></div>
+</div>
+
+<div id="vocabScreen" class="screen">
+<div class="section-header"><div class="section-title ar">📚 مُعْجَمُ الْمُفْرَدَاتِ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><table class="vocab-table"><thead><tr><th class="ar">الكلمة</th><th>English</th><th>Malayalam</th></tr></thead><tbody id="vocabTableBody"></tbody></table></div>
+</div>
+
+<div id="grammarScreen" class="screen">
+<div class="section-header"><div class="section-title ar">🔤 التَّعَاوُنُ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box">
+<div class="grammar-note ml">• <b>الْكَنْزُ الْعَظِيمُ</b>: മഹത്തായ നിധി = സഹകരണം<br>
+• <b>التَّعَاوُنُ</b>: Cooperation<br>
+• <b>التَّضَامُنُ</b>: Solidarity
+</div>
+</div>
+</div>
+
+<div id="qpMenuScreen" class="screen">
+<div class="section-header"><div class="section-title ar">📄 نَمَاذِجُ أَسْئِلَةِ الِامْتِحَانِ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="menu-grid" style="max-width:720px;margin:10px auto">
+<div class="qp-select-card" onclick="showScreen('qp1Screen')"><div class="qp-num-badge">١</div><div><div class="qp-select-title">Question Paper 1</div><div class="qp-select-sub">Story + Treasure</div></div></div>
+<div class="qp-select-card" onclick="showScreen('qp2Screen')"><div class="qp-num-badge">٢</div><div><div class="qp-select-title">Question Paper 2</div><div class="qp-select-sub">Model Exam</div></div></div>
+</div>
+</div>
+
+<div id="qp1Screen" class="screen">
+<div class="section-header"><div class="section-title ar">١. وَرَقَةُ الْأَسْئِلَةِ</div><button class="back-btn" onclick="showScreen('qpMenuScreen')">Back</button></div>
+<div class="content-box">
+<div class="qp-toolbar">
+<button class="qp-download-btn" id="qp1DlBtn" onclick="downloadQPAsPDF('qp1Paper','qp1DlBtn','STD9_U1_L4_QP1.pdf')">⬇️ Download PDF</button>
+<button class="qp-reset-btn" onclick="resetQPForm('qp1Paper')">↺ Reset</button>
+</div>
+<div class="qp-paper" id="qp1Paper"><div class="qp-watermark-layer" id="qp1Watermark"></div><div class="qp-paper-content" id="qp1Content"></div></div>
+</div>
+</div>
+
+<div id="qp2Screen" class="screen">
+<div class="section-header"><div class="section-title ar">٢. وَرَقَةُ الْأَسْئِلَةِ</div><button class="back-btn" onclick="showScreen('qpMenuScreen')">Back</button></div>
+<div class="content-box">
+<div class="qp-toolbar">
+<button class="qp-download-btn" id="qp2DlBtn" onclick="downloadQPAsPDF('qp2Paper','qp2DlBtn','STD9_U1_L4_QP2.pdf')">⬇️ Download PDF</button>
+<button class="qp-reset-btn" onclick="resetQPForm('qp2Paper')">↺ Reset</button>
+</div>
+<div class="qp-paper" id="qp2Paper"><div class="qp-watermark-layer" id="qp2Watermark"></div><div class="qp-paper-content" id="qp2Content"></div></div>
+</div>
+</div>
+
+<div id="instructionsScreen" class="screen">
+<div class="section-header"><div class="section-title ar">ℹ️ Instructions</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><div class="instructions-list ml">
+1. 📖 കഥ വായിക്കുക<br>2. 🗂️ വാക്കുകൾ<br>3. 📝 അഭ്യാസങ്ങൾ + Model Answers<br>4. 🎮 ഗെയിമുകൾ<br>5. ❓ Quiz<br>6. 📚 Glossary<br>7. 🔤 Grammar<br>8. 📄 Model Papers
+</div></div>
+</div>
+
+<div id="rewardModal" class="modal-overlay"><div class="reward-card"><div class="reward-icon">🎉</div><div class="reward-title ar">أَحْسَنْتَ!</div><div class="reward-subtitle ml">Excellent!</div><button class="primary-action-btn" onclick="closeRewardModal()">Continue</button></div></div>
+</div>
+
+<script>
+const STORY=[
+{text:'كَانَ هُنَاكَ رَجُلٌ عَجُوزٌ يَعِيشُ فِي قَرْيَةٍ صَغِيرَةٍ.'},
+{text:'كَانَ لَهُ أَرْبَعَةُ أَبْنَاءٍ، وَكَانُوا يَتَنَازَعُونَ دَائِمًا.'},
+{text:'قَبْلَ وَفَاتِهِ، جَمَعَ أَبْنَاءَهُ وَقَالَ: هُنَاكَ كَنْزٌ عَظِيمٌ فِي الْحَقْلِ.'},
+{text:'بَعْدَ وَفَاتِهِ، بَدَأَ الْأَبْنَاءُ يَحْفِرُونَ الْحَقْلَ بَحْثًا عَنِ الْكَنْزِ.'},
+{text:'حَفَرُوا الْحَقْلَ كُلَّهُ، وَلَكِنَّهُمْ لَمْ يَجِدُوا أَيَّ كَنْزٍ.'},
+{text:'فِي الرَّبِيعِ، نَبَتَ الزَّرْعُ بِكَثَافَةٍ، وَحَصَدُوا مَحْصُولًا وَفِيرًا.'},
+{text:'فَفَهِمُوا أَنَّ الْكَنْزَ الْعَظِيمَ هُوَ التَّعَاوُنُ وَالْعَمَلُ مَعًا.'},
+{text:'مُنْذُ ذَلِكَ الْيَوْمِ، عَاشُوا مُتَعَاوِنِينَ مُتَحَابِّينَ.'}
+];
+
+const VOCABULARY=[
+{id:1,word:'كَنْزٌ',meaning:'നിധി / Treasure',svg:'💎',missingLetter:'ك',missingDisplay:'ـَنْزٌ',letters:['ك','ن','ز']},
+{id:2,word:'عَظِيمٌ',meaning:'മഹത്തായ / Great',svg:'🌟',missingLetter:'ع',missingDisplay:'ـَظِيمٌ',letters:['ع','ظ','ي','م']},
+{id:3,word:'عَجُوزٌ',meaning:'വൃദ്ധൻ / Old man',svg:'👴',missingLetter:'ع',missingDisplay:'ـَجُوزٌ',letters:['ع','ج','و','ز']},
+{id:4,word:'قَرْيَةٌ',meaning:'ഗ്രാമം / Village',svg:'🏘️',missingLetter:'ق',missingDisplay:'ـَرْيَةٌ',letters:['ق','ر','ي','ة']},
+{id:5,word:'أَبْنَاءٌ',meaning:'മക്കൾ / Sons',svg:'👨‍👦‍👦',missingLetter:'أ',missingDisplay:'ـَبْنَاءٌ',letters:['أ','ب','ن','ا','ء']},
+{id:6,word:'يَتَنَازَعُونَ',meaning:'തർക്കിക്കുന്നു / They quarrel',svg:'⚔️',missingLetter:'ي',missingDisplay:'ـَتَنَازَعُونَ',letters:['ي','ت','ن','ا','ز']},
+{id:7,word:'حَقْلٌ',meaning:'വയൽ / Field',svg:'🌾',missingLetter:'ح',missingDisplay:'ـَقْلٌ',letters:['ح','ق','ل']},
+{id:8,word:'يَحْفِرُونَ',meaning:'കുഴിക്കുന്നു / They dig',svg:'⛏️',missingLetter:'ي',missingDisplay:'ـَحْفِرُونَ',letters:['ي','ح','ف','ر']},
+{id:9,word:'رَبِيعٌ',meaning:'വസന്തം / Spring',svg:'🌸',missingLetter:'ر',missingDisplay:'ـَبِيعٌ',letters:['ر','ب','ي','ع']},
+{id:10,word:'زَرْعٌ',meaning:'വിള / Crop',svg:'🌱',missingLetter:'ز',missingDisplay:'ـَرْعٌ',letters:['ز','ر','ع']},
+{id:11,word:'مَحْصُولٌ',meaning:'വിളവ് / Harvest',svg:'🌽',missingLetter:'م',missingDisplay:'ـَحْصُولٌ',letters:['م','ح','ص','و','ل']},
+{id:12,word:'وَفِيرٌ',meaning:'സമൃദ്ധമായ / Abundant',svg:'📈',missingLetter:'و',missingDisplay:'ـَفِيرٌ',letters:['و','ف','ي','ر']},
+{id:13,word:'تَعَاوُنٌ',meaning:'സഹകരണം / Cooperation',svg:'🤝',missingLetter:'ت',missingDisplay:'ـَعَاوُنٌ',letters:['ت','ع','ا','و','ن']},
+{id:14,word:'مُتَحَابُّونَ',meaning:'പരസ്പരം സ്നേഹിക്കുന്നവർ / Loving each other',svg:'❤️',missingLetter:'م',missingDisplay:'ـُتَحَابُّونَ',letters:['م','ت','ح','ا','ب']},
+{id:15,word:'وَفَاةٌ',meaning:'മരണം / Death',svg:'🕊️',missingLetter:'و',missingDisplay:'ـَفَاةٌ',letters:['و','ف','ا','ة']}
+];
+
+const VOCAB_LIST=[
+['كَنْزٌ','Treasure','നിധി'],['عَظِيمٌ','Great / Magnificent','മഹത്തായ'],
+['عَجُوزٌ','Old man','വൃദ്ധൻ'],['قَرْيَةٌ','Village','ഗ്രാമം'],
+['أَبْنَاءٌ','Sons / Children','മക്കൾ'],['يَتَنَازَعُونَ','They quarrel','തർക്കിക്കുന്നു'],
+['حَقْلٌ','Field','വയൽ'],['يَحْفِرُونَ','They dig','കുഴിക്കുന്നു'],
+['رَبِيعٌ','Spring','വസന്തം'],['زَرْعٌ','Crop / Planting','വിള'],
+['مَحْصُولٌ','Harvest / Yield','വിളവ്'],['وَفِيرٌ','Abundant','സമൃദ്ധമായ'],
+['تَعَاوُنٌ','Cooperation','സഹകരണം'],['مُتَحَابُّونَ','Loving each other','പരസ്പരം സ്നേഹിക്കുന്നവർ'],
+['وَفَاةٌ','Death','മരണം'],['حَصَدُوا','They harvested','വിളവെടുത്തു'],
+['بَحْثًا','In search of','തിരഞ്ഞുകൊണ്ട്'],['كَثَافَةٌ','Density / Thickness','സാന്ദ്രത'],
+['فَهِمُوا','They understood','മനസ്സിലാക്കി'],['مَعًا','Together','ഒരുമിച്ച്']
+];
+
+let state={score:0,lives:3,stars:0,audioEnabled:true,activeGame:null,currentGameIndex:0,gameQueue:[],quizSubmitted:false};
+let audioCtx=null;
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)()}
+function playSound(type){if(!state.audioEnabled)return;initAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);const n=audioCtx.currentTime;if(type==='correct'){o.type='sine';o.frequency.setValueAtTime(523.25,n);o.frequency.exponentialRampToValueAtTime(783.99,n+.3);g.gain.setValueAtTime(.3,n);g.gain.exponentialRampToValueAtTime(.01,n+.4);o.start(n);o.stop(n+.4)}else if(type==='wrong'){o.type='sawtooth';o.frequency.setValueAtTime(220,n);o.frequency.linearRampToValueAtTime(130,n+.3);g.gain.setValueAtTime(.3,n);g.gain.exponentialRampToValueAtTime(.01,n+.35);o.start(n);o.stop(n+.35)}else if(type==='click'){o.type='triangle';o.frequency.setValueAtTime(400,n);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.01,n+.08);o.start(n);o.stop(n+.08)}else if(type==='fanfare'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const oo=audioCtx.createOscillator(),gg=audioCtx.createGain();oo.connect(gg);gg.connect(audioCtx.destination);oo.frequency.setValueAtTime(f,n+i*.12);gg.gain.setValueAtTime(.2,n+i*.12);gg.gain.exponentialRampToValueAtTime(.01,n+i*.12+.3);oo.start(n+i*.12);oo.stop(n+i*.12+.3)})}}
+function speakArabic(text,onend){if(!state.audioEnabled)return;if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.82;const v=window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(v)u.voice=v;if(onend)u.onend=onend;window.speechSynthesis.speak(u)}}
+function toggleAudio(){state.audioEnabled=!state.audioEnabled;document.getElementById('btnAudioToggle').innerText=state.audioEnabled?'🔊':'🔇';if(!state.audioEnabled)window.speechSynthesis.cancel()}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else if(document.exitFullscreen)document.exitFullscreen()}
+function showScreen(id){playSound('click');window.speechSynthesis.cancel();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const t=document.getElementById(id);if(t)t.classList.add('active');if(id==='learnScreen')renderLearnCards();if(id==='readingScreen')renderStory();if(id==='activitiesScreen')renderActivities();if(id==='quizScreen')renderQuiz();if(id==='vocabScreen')renderVocabTable();if(id==='qp1Screen')renderQP1();if(id==='qp2Screen')renderQP2()}
+function updateStatsUI(){document.getElementById('valScore').innerText=state.score;document.getElementById('valLives').innerText=state.lives;document.getElementById('valStars').innerText=state.stars;document.getElementById('progressBar').style.width=Math.min(100,state.score/2)+'%'}
+function renderLearnCards(){const g=document.getElementById('learnCardsGrid');g.innerHTML='';VOCABULARY.forEach(item=>{const c=document.createElement('div');c.className='word-card';c.onclick=()=>{speakArabic(item.word);playSound('click')};c.innerHTML=`<div class="card-svg-container">${item.svg}</div><div class="word-arabic ar">${item.word}</div><div class="word-meaning ml">${item.meaning}</div><button class="replay-btn">🔊 Listen</button>`;g.appendChild(c)})}
+function renderStory(){const c=document.getElementById('storyContainer');c.innerHTML='';STORY.forEach(line=>{const d=document.createElement('div');d.className='story-para';d.innerHTML=`<p class="ar">${line.text}</p><button class="mini-play" onclick="speakArabic(this.dataset.t)" data-t="${line.text.replace(/"/g,'&quot;')}">🔊</button>`;c.appendChild(d)})}
+let storyReading=false;
+function readAllStory(){if(storyReading){window.speechSynthesis.cancel();storyReading=false;return}storyReading=true;let i=0;function next(){if(i>=STORY.length||!storyReading){storyReading=false;return}speakArabic(STORY[i].text,()=>{i++;next()})}next()}
+function renderActivities(){document.getElementById('activitiesContainer').innerHTML=`
+<div class="activity-block"><div class="activity-heading ar">1) نُجِيبُ</div>
+<div class="activity-line ar">مَا هُوَ الْكَنْزُ الْعَظِيمُ؟</div>
+<textarea class="fillbox"></textarea>
+<button class="check-btn" style="background:var(--purple)" onclick="toggleModelAnswer('a1')">💡 Model</button>
+<div class="model-answer-box ar" id="a1" style="display:none"><div class="model-answer-label">✅ Model:</div>الْكَنْزُ الْعَظِيمُ هُوَ التَّعَاوُنُ وَالْعَمَلُ مَعًا.</div></div>
+<div class="activity-block"><div class="activity-heading ar">2) نَكْتُبُ الْعِبْرَةَ</div>
+<textarea class="fillbox" placeholder="اكتب العبرة من القصة..."></textarea>
+<button class="check-btn" style="background:var(--purple)" onclick="toggleModelAnswer('a2')">💡 Sample</button>
+<div class="model-answer-box ar" id="a2" style="display:none"><div class="model-answer-label">✅ Sample:</div>التَّعَاوُنُ هُوَ الْكَنْزُ الْحَقِيقِيُّ. بِالتَّعَاوُنِ نَحْصُلُ عَلَى النَّجَاحِ وَالسَّعَادَةِ.</div></div>
+`}
+function toggleModelAnswer(id){const el=document.getElementById(id);const s=el.style.display==='block';el.style.display=s?'none':'block';if(!s){state.score+=10;updateStatsUI()}}
+function renderVocabTable(){const tb=document.getElementById('vocabTableBody');tb.innerHTML='';VOCAB_LIST.forEach(v=>{tb.innerHTML+=`<tr><td class="ar">${v[0]}</td><td>${v[1]}</td><td class="ml">${v[2]}</td></tr>`})}
+function launchGame(n){state.activeGame=n;state.currentGameIndex=0;state.gameQueue=[...VOCABULARY].sort(()=>Math.random()-.5);if(n===1)renderGame1();else if(n===2)renderGame2();else if(n===3)renderGame3();else renderGame4()}
+function nextQuestion(){state.currentGameIndex++;if(state.currentGameIndex>=4||state.currentGameIndex>=state.gameQueue.length){state.stars+=1;updateStatsUI();showRewardModal()}else{if(state.activeGame===1)renderGame1();else if(state.activeGame===2)renderGame2();else if(state.activeGame===3)renderGame3();else renderGame4()}}
+function handleAnswer(ok,el){if(ok){state.score+=10;playSound('correct');if(el)el.classList.add('correct');updateStatsUI();setTimeout(nextQuestion,900)}else{playSound('wrong');if(el)el.classList.add('wrong');state.lives--;updateStatsUI();if(state.lives<=0)setTimeout(()=>{alert('Game Over!');showScreen('homeScreen');state.lives=3;updateStatsUI()},500)}}
+function renderGame1(){showScreen('game1Screen');const item=state.gameQueue[state.currentGameIndex];document.getElementById('g1ImgBox').innerHTML=item.svg;const opts=[item.word];while(opts.length<4){const r=VOCABULARY[Math.floor(Math.random()*VOCABULARY.length)].word;if(!opts.includes(r))opts.push(r)}opts.sort(()=>Math.random()-.5);const g=document.getElementById('g1OptionsGrid');g.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='option-btn ar';b.innerText=o;b.onclick=()=>{speakArabic(o);handleAnswer(o===item.word,b)};g.appendChild(b)})}
+let g2SelPic=null,g2SelWord=null,g2Matches=0;
+function renderGame2(){showScreen('game2Screen');g2SelPic=null;g2SelWord=null;g2Matches=0;const items=state.gameQueue.slice(state.currentGameIndex,state.currentGameIndex+3);const sh=[...items].sort(()=>Math.random()-.5);const pc=document.getElementById('g2PicsCol'),wc=document.getElementById('g2WordsCol');pc.innerHTML='';wc.innerHTML='';items.forEach(item=>{const d=document.createElement('div');d.className='match-item';d.dataset.id=item.id;d.innerHTML=`<div class="svg-thumb">${item.svg}</div>`;d.onclick=()=>{playSound('click');document.querySelectorAll('#g2PicsCol .match-item').forEach(e=>e.classList.remove('selected'));d.classList.add('selected');g2SelPic=item.id;checkMatch()};pc.appendChild(d)});sh.forEach(item=>{const d=document.createElement('div');d.className='match-item';d.dataset.id=item.id;d.innerHTML=`<div class="text-thumb ar">${item.word}</div>`;d.onclick=()=>{speakArabic(item.word);document.querySelectorAll('#g2WordsCol .match-item').forEach(e=>e.classList.remove('selected'));d.classList.add('selected');g2SelWord=item.id;checkMatch()};wc.appendChild(d)})}
+function checkMatch(){if(g2SelPic&&g2SelWord){if(g2SelPic===g2SelWord){playSound('correct');state.score+=10;g2Matches++;const p=document.querySelector(`#g2PicsCol .match-item[data-id="${g2SelPic}"]`),w=document.querySelector(`#g2WordsCol .match-item[data-id="${g2SelWord}"]`);if(p)p.classList.add('matched');if(w)w.classList.add('matched');g2SelPic=null;g2SelWord=null;updateStatsUI();if(g2Matches>=3)setTimeout(nextQuestion,900)}else{playSound('wrong');state.lives--;updateStatsUI();const p=document.querySelector('#g2PicsCol .selected'),w=document.querySelector('#g2WordsCol .selected');if(p)p.classList.add('wrong');if(w)w.classList.add('wrong');setTimeout(()=>{if(p)p.classList.remove('selected','wrong');if(w)w.classList.remove('selected','wrong');g2SelPic=null;g2SelWord=null},600)}}}
+function renderGame3(){showScreen('game3Screen');const item=state.gameQueue[state.currentGameIndex];document.getElementById('g3ImgBox').innerHTML=item.svg;document.getElementById('g3WordDisplay').innerText=item.missingDisplay;const opts=['ش','ج','ق','م','س','غ','ح','ذ','ر'];const sh=[...new Set([item.missingLetter,...opts])].sort(()=>Math.random()-.5).slice(0,4);if(!sh.includes(item.missingLetter))sh[0]=item.missingLetter;const g=document.getElementById('g3LettersGrid');g.innerHTML='';sh.forEach(l=>{const b=document.createElement('button');b.className='letter-btn ar';b.innerText=l;b.onclick=()=>{speakArabic(l);handleAnswer(l===item.missingLetter,b)};g.appendChild(b)})}
+let g4Letters=[];
+function renderGame4(){showScreen('game4Screen');const item=state.gameQueue[state.currentGameIndex];g4Letters=[];document.getElementById('g4ImgBox').innerHTML=item.svg;const slots=document.getElementById('g4Slots');slots.innerHTML='';item.letters.forEach(()=>{const s=document.createElement('div');s.className='letter-slot';slots.appendChild(s)});const scr=[...item.letters].sort(()=>Math.random()-.5);const tiles=document.getElementById('g4Tiles');tiles.innerHTML='';scr.forEach(l=>{const t=document.createElement('div');t.className='tile-btn ar';t.innerText=l;t.onclick=()=>{if(t.style.visibility==='hidden')return;speakArabic(l);playSound('click');g4Letters.push(l);t.style.visibility='hidden';document.querySelectorAll('.letter-slot')[g4Letters.length-1].innerText=l;if(g4Letters.length===item.letters.length){const ok=g4Letters.join('')===item.letters.join('');handleAnswer(ok,null)}};tiles.appendChild(t)})}
+function showRewardModal(){playSound('fanfare');document.getElementById('rewardModal').classList.add('active')}
+function closeRewardModal(){document.getElementById('rewardModal').classList.remove('active');showScreen('homeScreen')}
+const QUIZ=[
+{q:'مَا هُوَ الْكَنْزُ الْعَظِيمُ؟',opts:['الذَّهَبُ','التَّعَاوُنُ','الطَّعَامُ','اللَّعِبُ'],ans:1},
+{q:'كَمْ عَدَدُ الْأَبْنَاءِ؟',opts:['ثَلَاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','سِتَّةٌ'],ans:1},
+{q:'مَا مَعْنَى "كَنْزٌ"؟',opts:['Book','Treasure','Food','Car'],ans:1},
+{q:'مَاذَا فَعَلَ الْأَبْنَاءُ بَعْدَ وَفَاةِ الْأَبِ؟',opts:['نَامُوا','حَفَرُوا الْحَقْلَ','سَافَرُوا','لَعِبُوا'],ans:1},
+{q:'مَا مَعْنَى "تَعَاوُنٌ"؟',opts:['Fight','Cooperation','Sleep','Anger'],ans:1},
+{q:'مَتَى نَبَتَ الزَّرْعُ؟',opts:['فِي الشِّتَاءِ','فِي الرَّبِيعِ','فِي الصَّيْفِ','فِي الْخَرِيفِ'],ans:1},
+{q:'مَا مَعْنَى "حَقْلٌ"؟',opts:['House','Field','Book','Car'],ans:1},
+{q:'مَاذَا فَهِمَ الْأَبْنَاءُ؟',opts:['أَنَّ الذَّهَبَ هُوَ الْكَنْزُ','أَنَّ التَّعَاوُنَ هُوَ الْكَنْزُ','أَنَّ اللَّعِبَ مُهِمٌّ','أَنَّ النَّوْمَ جَيِّدٌ'],ans:1},
+{q:'مَا مَعْنَى "مَحْصُولٌ"؟',opts:['Book','Harvest','Food','Car'],ans:1},
+{q:'كَيْفَ عَاشَ الْأَبْنَاءُ بَعْدَ ذَلِكَ؟',opts:['مُتَنَازِعِينَ','مُتَعَاوِنِينَ مُتَحَابِّينَ','حَزِينِينَ','جَائِعِينَ'],ans:1},
+{q:'مَا مَعْنَى "عَجُوزٌ"؟',opts:['Young man','Old man','Child','Teacher'],ans:1},
+{q:'أَيْنَ كَانَ يَعِيشُ الرَّجُلُ؟',opts:['فِي الْمَدِينَةِ','فِي قَرْيَةٍ صَغِيرَةٍ','فِي الْغَابَةِ','فِي الْجَبَلِ'],ans:1},
+{q:'مَا مَعْنَى "رَبِيعٌ"؟',opts:['Winter','Spring','Summer','Autumn'],ans:1},
+{q:'مَا الْعِبْرَةُ مِنَ الْقِصَّةِ؟',opts:['اللَّعِبُ','التَّعَاوُنُ هُوَ الْكَنْزُ الْحَقِيقِيُّ','النَّوْمُ','السَّفَرُ'],ans:1},
+{q:'مَا مَوْضُوعُ الْوَحْدَةِ؟',opts:['الطَّعَامُ','التَّعَاوُنُ وَالتَّضَامُنُ','اللُّغَةُ','التَّارِيخُ'],ans:1}
+];
+function renderQuiz(){state.quizSubmitted=false;document.getElementById('quizScoreBox').style.display='none';const c=document.getElementById('quizContainer');c.innerHTML='';QUIZ.forEach((item,qi)=>{const qd=document.createElement('div');qd.className='quiz-q';qd.innerHTML=`<div class="qtext ar">${qi+1}. ${item.q}</div><div class="quiz-opts" id="qopts${qi}"></div>`;c.appendChild(qd);const od=qd.querySelector('#qopts'+qi);item.opts.forEach((opt,oi)=>{const b=document.createElement('div');b.className='quiz-opt ar';b.innerText=opt;b.dataset.qi=qi;b.dataset.oi=oi;b.onclick=()=>{if(state.quizSubmitted)return;document.querySelectorAll(`#qopts${qi} .quiz-opt`).forEach(e=>e.classList.remove('picked'));b.classList.add('picked');playSound('click')};od.appendChild(b)})})}
+function submitQuiz(){if(state.quizSubmitted)return;state.quizSubmitted=true;let score=0;QUIZ.forEach((item,qi)=>{const opts=document.querySelectorAll(`#qopts${qi} .quiz-opt`);const picked=document.querySelector(`#qopts${qi} .picked`);if(picked&&parseInt(picked.dataset.oi)===item.ans)score++;opts.forEach(o=>{if(parseInt(o.dataset.oi)===item.ans)o.classList.add('correct-ans');else if(o.classList.contains('picked'))o.classList.add('wrong-ans')})});state.score+=score*10;state.stars+=(score>=12?2:1);updateStatsUI();const box=document.getElementById('quizScoreBox');box.style.display='block';box.innerHTML=`🏆 Score: ${score} / 15 ${score>=12?'— Excellent! 🎉':score>=8?'— Good! 👍':'— Practice more!'}`;playSound(score>=12?'fanfare':'correct')}
+function buildWatermark(id){const wm=document.getElementById(id);if(!wm||wm.dataset.built)return;wm.dataset.built='1';let h='';for(let i=0;i<36;i++)h+='<span>KATF STATE IT WING</span>';wm.innerHTML=h}
+function renderQP1(){buildWatermark('qp1Watermark');const c=document.getElementById('qp1Content');if(c.dataset.built)return;c.dataset.built='1';c.innerHTML=`
+<div class="qp-header"><div class="qp-main-title ar">الْكَنْزُ الْعَظِيمُ</div><div class="ml" style="color:#607D8B;font-size:.9rem">STD 9 · Unit 1 · Lesson 4</div>
+<div class="qp-namebar"><label>Name: <input type="text"></label><label>Class: <input type="text" style="width:70px"></label><label>Roll: <input type="text" style="width:60px"></label></div></div>
+<div class="qp-section"><div class="qp-section-title ar">١) أَجِبْ</div>
+<div class="qp-q-block"><div class="qp-q-text ar">مَا هُوَ الْكَنْزُ الْعَظِيمُ؟</div><textarea class="qp-answer-area" rows="2"></textarea></div></div>
+`}
+function renderQP2(){buildWatermark('qp2Watermark');const c=document.getElementById('qp2Content');if(c.dataset.built)return;c.dataset.built='1';c.innerHTML=`
+<div class="qp-header"><div class="qp-main-title ar">الْكَنْزُ الْعَظِيمُ</div><div class="ml" style="color:#607D8B;font-size:.9rem">Model Exam</div>
+<div class="qp-namebar"><label>Name: <input type="text"></label><label>Class: <input type="text" style="width:70px"></label><label>Roll: <input type="text" style="width:60px"></label></div></div>
+<div class="qp-section"><div class="qp-section-title ar">أَوَّلًا : اِخْتَرِ</div>
+<div class="qp-q-block"><div class="qp-q-text ar">١. الْكَنْزُ الْعَظِيمُ هُوَ ________</div>
+<div class="qp-mcq-opts ar"><label class="qp-mcq-opt"><input type="radio" name="q1">التَّعَاوُنُ</label><label class="qp-mcq-opt"><input type="radio" name="q1">الذَّهَبُ</label></div></div></div>
+`}
+function resetQPForm(id){const p=document.getElementById(id);p.querySelectorAll('input[type=text],textarea').forEach(e=>e.value='');p.querySelectorAll('input[type=radio]').forEach(e=>e.checked=false);playSound('click')}
+async function downloadQPAsPDF(paperId,btnId,filename){const btn=document.getElementById(btnId);const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='⏳ Preparing...';try{const el=document.getElementById(paperId);const canvas=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true});const img=canvas.toDataURL('image/jpeg',.95);const{jsPDF}=window.jspdf;const pdf=new jsPDF('p','pt','a4');const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();const iw=pw,ih=canvas.height*iw/canvas.width;let hLeft=ih,pos=0;pdf.addImage(img,'JPEG',0,pos,iw,ih);hLeft-=ph;while(hLeft>0){pos=hLeft-ih;pdf.addPage();pdf.addImage(img,'JPEG',0,pos,iw,ih);hLeft-=ph}pdf.save(filename);playSound('correct')}catch(e){alert('PDF error')}finally{btn.disabled=false;btn.innerHTML=orig}}
+window.onload=function(){updateStatsUI();if('speechSynthesis'in window)window.speechSynthesis.getVoices()};
+</script>
+</body>
+</html>
